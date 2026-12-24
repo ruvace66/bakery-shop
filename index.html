@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Bakery — 100% Eggless, Fresh Every Day | West Patel Nagar, Delhi</title>
+<meta name="description" content="Standard Bakery, West Patel Nagar, New Delhi — 100% eggless custom cakes, birthday cakes, pastries, breads, pizzas & more. Free home delivery, same-day decoration booking, photo cakes. Call 9911222201.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3E6;
+  --cream-deep:#F1E3CC;
+  --white:#FFFDF9;
+  --gold:#C79A4B;
+  --gold-light:#E7C888;
+  --gold-deep:#9C7530;
+  --brown:#2E1B10;
+  --brown-soft:#4A2E1A;
+  --text:#3A2A1C;
+  --text-soft:#6E5A47;
+  --shadow:0 20px 60px -20px rgba(46,27,16,.35);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
+  background:var(--cream);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+h1,h2,h3,h4,.serif{font-family:'Playfair Display',serif;}
+.script{font-family:'Cormorant Garamond',serif; font-style:italic;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1240px;margin:0 auto;padding:0 32px;}
+::selection{background:var(--gold);color:var(--white);}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+
+/* ---------- loader ---------- */
+#loader{
+  position:fixed;inset:0;background:var(--brown);z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  transition:opacity .8s var(--ease), visibility .8s var(--ease);
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-mark{
+  width:74px;height:74px;border-radius:50%;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  animation:spin 2.4s linear infinite;
+}
+.loader-mark::before{
+  content:'';position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(199,154,75,.5);
+  animation:spin 6s linear infinite reverse;
+}
+.loader-mark span{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.loader-text{color:var(--cream-deep);font-family:'Playfair Display',serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;opacity:.75;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity 1s var(--ease), transform 1s var(--ease);}
+.reveal-scale.in{opacity:1;transform:scale(1);}
+.stagger .reveal:nth-child(1){transition-delay:.05s;}
+.stagger .reveal:nth-child(2){transition-delay:.15s;}
+.stagger .reveal:nth-child(3){transition-delay:.25s;}
+.stagger .reveal:nth-child(4){transition-delay:.35s;}
+.stagger .reveal:nth-child(5){transition-delay:.45s;}
+.stagger .reveal:nth-child(6){transition-delay:.55s;}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal-scale{transition:none;opacity:1;transform:none;}
+}
+
+/* ---------- eyebrow / heading system ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12.5px;letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--gold-deep);font-weight:600;margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--gold-deep);}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head h2{font-size:clamp(32px,4vw,50px);font-weight:600;line-height:1.15;color:var(--brown);}
+.section-head p{margin-top:16px;color:var(--text-soft);font-size:16px;max-width:520px;}
+.section-head.center p{margin-left:auto;margin-right:auto;}
+section{position:relative;}
+.pad{padding:120px 0;}
+@media(max-width:768px){.pad{padding:80px 0;}}
+
+/* ---------- stamp signature element ---------- */
+.stamp{
+  width:112px;height:112px;border-radius:50%;
+  border:1px solid rgba(199,154,75,.65);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;flex-shrink:0;
+}
+.stamp::before{
+  content:'';position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(199,154,75,.55);
+}
+.stamp-spin{animation:spin 26s linear infinite;position:absolute;inset:0;}
+.stamp-spin text{
+  font-family:'Playfair Display',serif;font-size:9.6px;letter-spacing:2.6px;fill:var(--gold-light);
+}
+.stamp-core{
+  font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-light);
+  font-size:13px;text-align:center;line-height:1.3;
+}
+.stamp.dark .stamp-core{color:var(--gold-deep);}
+.stamp.dark::before{border-color:rgba(156,117,48,.4);}
+.stamp.dark{border-color:rgba(156,117,48,.5);}
+.stamp.dark text{fill:var(--gold-deep);}
+
+/* ---------- divider ---------- */
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0;}
+.divider span{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.divider svg{width:16px;height:16px;color:var(--gold);}
+
+/* ================= NAVBAR ================= */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:26px 0;transition:all .5s var(--ease);
+}
+header .container{display:flex;align-items:center;justify-content:space-between;}
+header.scrolled{
+  padding:14px 0;background:rgba(251,243,230,.9);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 8px 30px -12px rgba(46,27,16,.18);
+}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;}
+.logo-badge{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;color:var(--white);
+  background:var(--brown);font-size:17px;transition:transform .6s var(--ease);
+}
+header.scrolled .logo-badge, .navlogo:hover .logo-badge{transform:rotate(12deg);}
+.logo-text{line-height:1.05;}
+.logo-text b{display:block;font-size:19px;color:var(--brown);letter-spacing:.3px;}
+.logo-text small{font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-deep);font-family:'Poppins',sans-serif;font-weight:600;}
+nav.links{display:flex;gap:36px;align-items:center;}
+nav.links a{
+  font-size:14px;font-weight:500;color:var(--text);position:relative;padding:4px 0;
+}
+nav.links a:not(.btn)::after{
+  content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold-deep);
+  transition:width .4s var(--ease);
+}
+nav.links a:not(.btn):hover::after{width:100%;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:40px;font-size:13.5px;font-weight:600;
+  letter-spacing:.4px;cursor:pointer;border:none;transition:all .45s var(--ease);
+  white-space:nowrap;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));color:var(--brown);box-shadow:0 12px 26px -10px rgba(156,117,48,.6);}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 32px -10px rgba(156,117,48,.75);}
+.btn-outline{border:1px solid var(--brown);color:var(--brown);background:transparent;}
+.btn-outline:hover{background:var(--brown);color:var(--cream);}
+.btn-ghost-light{border:1px solid rgba(251,243,230,.55);color:var(--cream);background:rgba(251,243,230,.06);backdrop-filter:blur(6px);}
+.btn-ghost-light:hover{background:var(--cream);color:var(--brown);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+.burger span{width:26px;height:1.5px;background:var(--brown);transition:.4s var(--ease);}
+.mobile-panel{
+  position:fixed;inset:0;background:var(--cream);z-index:1050;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  transform:translateY(-100%);transition:transform .55s var(--ease);
+}
+.mobile-panel.open{transform:translateY(0);}
+.mobile-panel a{font-family:'Playfair Display',serif;font-size:26px;color:var(--brown);}
+
+@media(max-width:960px){
+  nav.links{display:none;}
+  .burger{display:flex;}
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--brown);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1900&q=80') center/cover;
+  transform:scale(1.12);will-change:transform;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(20,11,6,.92) 10%,rgba(20,11,6,.72) 45%,rgba(20,11,6,.35) 75%),
+             linear-gradient(0deg,rgba(20,11,6,.7),transparent 45%);
+}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding-top:70px;}
+.hero-eyebrow{
+  color:var(--gold-light);font-size:12.5px;letter-spacing:4px;text-transform:uppercase;font-weight:600;
+  display:flex;align-items:center;gap:12px;margin-bottom:22px;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold-light);}
+.hero h1{
+  font-size:clamp(42px,6vw,74px);color:var(--white);font-weight:600;line-height:1.08;letter-spacing:-.5px;
+}
+.hero h1 em{color:var(--gold-light);font-style:italic;}
+.hero p.lead{
+  color:rgba(251,243,230,.85);font-size:17px;max-width:480px;margin:26px 0 36px;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-tags{display:flex;gap:26px;margin-top:52px;flex-wrap:wrap;}
+.hero-tags div{display:flex;flex-direction:column;gap:4px;}
+.hero-tags b{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:22px;}
+.hero-tags span{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(251,243,230,.65);}
+.hero-visual{position:relative;height:520px;display:flex;align-items:center;justify-content:center;}
+.hero-card{
+  position:absolute;width:290px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:6px solid rgba(251,243,230,.9);
+}
+.hero-card.c1{top:0;right:30px;transform:rotate(4deg);animation:float1 7s ease-in-out infinite;}
+.hero-card.c2{bottom:10px;left:0;width:210px;transform:rotate(-6deg);animation:float2 8s ease-in-out infinite;}
+.hero-stamp{position:absolute;top:-6px;left:-30px;z-index:3;animation:float3 9s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:rotate(4deg) translateY(0);}50%{transform:rotate(4deg) translateY(-18px);}}
+@keyframes float2{0%,100%{transform:rotate(-6deg) translateY(0);}50%{transform:rotate(-6deg) translateY(16px);}}
+@keyframes float3{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-12px) rotate(6deg);}}
+.scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(251,243,230,.7);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+}
+.scroll-cue .line{width:1px;height:36px;background:linear-gradient(180deg,rgba(251,243,230,.9),transparent);animation:scrolldown 2s ease-in-out infinite;}
+@keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+@media(max-width:960px){
+  .hero .container{grid-template-columns:1fr;text-align:center;padding-top:120px;}
+  .hero-eyebrow,.hero-actions{justify-content:center;}
+  .hero p.lead{margin-left:auto;margin-right:auto;}
+  .hero-tags{justify-content:center;}
+  .hero-visual{height:340px;margin-top:20px;}
+  .hero-card.c1{right:10px;}
+}
+
+/* ================= ABOUT ================= */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;}
+.about-media{position:relative;}
+.about-media img{border-radius:26px;box-shadow:var(--shadow);width:100%;height:520px;object-fit:cover;}
+.about-media .float-badge{
+  position:absolute;bottom:-30px;right:-30px;background:var(--brown);color:var(--cream);
+  border-radius:20px;padding:22px 26px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;max-width:250px;
+}
+.about-media .float-badge b{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold-light);display:block;}
+.about-media .float-badge span{font-size:12px;color:rgba(251,243,230,.75);}
+.about-list{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;}
+.about-list li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;color:var(--brown-soft);}
+.about-list li svg{width:20px;height:20px;color:var(--gold-deep);flex-shrink:0;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;}.about-media img{height:360px;}.about-list{grid-template-columns:1fr;}.about-media .float-badge{right:10px;}}
+
+/* ================= WHY CHOOSE US ================= */
+.why{background:var(--cream-deep);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+.why-card{
+  background:var(--white);border-radius:20px;padding:34px 26px;text-align:left;
+  box-shadow:0 14px 40px -22px rgba(46,27,16,.25);transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  border:1px solid rgba(199,154,75,.15);
+}
+.why-card:hover{transform:translateY(-10px);box-shadow:0 26px 50px -20px rgba(46,27,16,.35);}
+.why-icon{
+  width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--brown);
+}
+.why-card h4{font-size:18px;margin-bottom:8px;color:var(--brown);}
+.why-card p{font-size:13.5px;color:var(--text-soft);}
+@media(max-width:960px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+
+/* ================= PRODUCTS ================= */
+.products{background:var(--white);}
+.filter-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:46px;}
+.filter-btn{
+  padding:10px 22px;border-radius:30px;border:1px solid rgba(199,154,75,.4);background:transparent;
+  font-size:13px;font-weight:500;cursor:pointer;transition:all .4s var(--ease);color:var(--brown-soft);
+}
+.filter-btn.active,.filter-btn:hover{background:var(--brown);color:var(--cream);border-color:var(--brown);}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.prod-card{
+  border-radius:20px;overflow:hidden;background:var(--white);box-shadow:0 14px 34px -20px rgba(46,27,16,.25);
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);position:relative;
+}
+.prod-card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -20px rgba(46,27,16,.35);}
+.prod-media{height:210px;overflow:hidden;position:relative;}
+.prod-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+.prod-card:hover .prod-media img{transform:scale(1.12);}
+.prod-tag{
+  position:absolute;top:14px;left:14px;background:rgba(251,243,230,.92);color:var(--gold-deep);
+  font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:7px 12px;border-radius:20px;
+}
+.prod-body{padding:22px 22px 24px;}
+.prod-body h4{font-size:18px;color:var(--brown);margin-bottom:6px;}
+.prod-body p{font-size:13px;color:var(--text-soft);margin-bottom:16px;min-height:38px;}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;}
+.prod-link{font-size:13px;font-weight:600;color:var(--gold-deep);display:flex;align-items:center;gap:6px;}
+.prod-link svg{width:15px;height:15px;transition:transform .4s var(--ease);}
+.prod-card:hover .prod-link svg{transform:translateX(4px);}
+@media(max-width:960px){.prod-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.prod-grid{grid-template-columns:1fr;}}
+
+/* ================= SERVICES ================= */
+.services{
+  background:linear-gradient(180deg,var(--brown),#20120a);color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.services::before{
+  content:'';position:absolute;inset:0;opacity:.06;
+  background-image:radial-gradient(circle,var(--gold-light) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.services .section-head h2{color:var(--cream);}
+.services .eyebrow{color:var(--gold-light);}
+.services .eyebrow::before{background:var(--gold-light);}
+.services .section-head p{color:rgba(251,243,230,.7);}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;z-index:2;}
+.serv-card{
+  background:rgba(251,243,230,.05);border:1px solid rgba(251,243,230,.14);border-radius:20px;
+  padding:36px 30px;backdrop-filter:blur(10px);transition:all .5s var(--ease);
+}
+.serv-card:hover{background:rgba(251,243,230,.1);transform:translateY(-8px);border-color:rgba(199,154,75,.5);}
+.serv-num{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-light);font-size:15px;opacity:.7;margin-bottom:16px;}
+.serv-card h4{font-size:20px;margin-bottom:10px;}
+.serv-card p{font-size:14px;color:rgba(251,243,230,.65);}
+@media(max-width:960px){.serv-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.serv-grid{grid-template-columns:1fr;}}
+
+/* ================= GALLERY ================= */
+.gallery{background:var(--cream);}
+.masonry{column-count:4;column-gap:20px;}
+.masonry .g-item{
+  break-inside:avoid;margin-bottom:20px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;
+  box-shadow:0 14px 30px -18px rgba(46,27,16,.3);
+}
+.masonry .g-item img{width:100%;display:block;transition:transform .7s var(--ease);}
+.masonry .g-item:hover img{transform:scale(1.1);}
+.g-caption{
+  position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,11,6,.75),transparent 55%);
+  display:flex;align-items:flex-end;padding:18px;opacity:0;transition:opacity .5s var(--ease);
+}
+.masonry .g-item:hover .g-caption{opacity:1;}
+.g-caption span{color:var(--cream);font-family:'Playfair Display',serif;font-size:16px;}
+@media(max-width:960px){.masonry{column-count:2;}}
+@media(max-width:560px){.masonry{column-count:1;}}
+
+.lightbox{
+  position:fixed;inset:0;background:rgba(20,11,6,.94);z-index:2000;display:none;align-items:center;justify-content:center;padding:40px;
+}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.lightbox-close{position:absolute;top:30px;right:40px;color:var(--cream);font-size:30px;cursor:pointer;}
+
+/* ================= COUNTERS ================= */
+.counters{background:var(--white);border-top:1px solid rgba(199,154,75,.2);border-bottom:1px solid rgba(199,154,75,.2);}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+.counter-item{padding:56px 20px;position:relative;}
+.counter-item:not(:last-child)::after{content:'';position:absolute;right:0;top:30%;bottom:30%;width:1px;background:rgba(199,154,75,.25);}
+.counter-item b{font-family:'Playfair Display',serif;font-size:44px;color:var(--brown);display:block;}
+.counter-item span{font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-soft);}
+@media(max-width:768px){.counter-grid{grid-template-columns:repeat(2,1fr);}.counter-item:nth-child(2)::after{display:none;}}
+
+/* ================= REVIEWS ================= */
+.reviews{background:var(--cream-deep);}
+.review-wrap{max-width:820px;margin:0 auto;position:relative;text-align:center;}
+.review-mark{font-family:'Playfair Display',serif;font-size:100px;color:var(--gold);opacity:.35;line-height:0;height:60px;}
+.review-slide{display:none;}
+.review-slide.active{display:block;animation:fadein .7s var(--ease);}
+@keyframes fadein{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.review-slide p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.4vw,26px);color:var(--brown);line-height:1.5;margin-bottom:26px;}
+.stars{color:var(--gold-deep);font-size:16px;letter-spacing:3px;margin-bottom:18px;}
+.review-person{font-weight:600;font-size:15px;color:var(--brown);}
+.review-person span{display:block;font-weight:400;font-size:12.5px;color:var(--text-soft);margin-top:2px;}
+.review-dots{display:flex;gap:10px;justify-content:center;margin-top:40px;}
+.review-dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(156,117,48,.3);cursor:pointer;transition:.4s;}
+.review-dots button.active{background:var(--gold-deep);width:26px;border-radius:6px;}
+
+/* ================= FAQ ================= */
+.faq{background:var(--white);}
+.faq-wrap{max-width:820px;margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(199,154,75,.25);padding:26px 0;cursor:pointer;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.faq-q h4{font-size:17px;font-weight:500;color:var(--brown);font-family:'Playfair Display',serif;}
+.faq-q .plus{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold-deep);position:relative;flex-shrink:0;transition:transform .4s var(--ease);}
+.faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--gold-deep);top:50%;left:50%;transform:translate(-50%,-50%);}
+.faq-q .plus::before{width:10px;height:1.4px;}
+.faq-q .plus::after{width:1.4px;height:10px;transition:opacity .3s;}
+.faq-item.open .plus{transform:rotate(180deg);}
+.faq-item.open .plus::after{opacity:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a p{padding-top:16px;color:var(--text-soft);font-size:14.5px;max-width:640px;}
+
+/* ================= CONTACT ================= */
+.contact{background:var(--cream-deep);}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;}
+.contact-card{
+  background:var(--brown);color:var(--cream);border-radius:24px;padding:46px 40px;box-shadow:var(--shadow);
+}
+.contact-card h3{font-size:26px;color:var(--gold-light);margin-bottom:26px;}
+.contact-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+.contact-row svg{width:20px;height:20px;color:var(--gold-light);flex-shrink:0;margin-top:3px;}
+.contact-row b{display:block;font-size:14.5px;}
+.contact-row span{font-size:13.5px;color:rgba(251,243,230,.7);}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
+.map-box{
+  border-radius:24px;overflow:hidden;position:relative;min-height:420px;
+  background:
+    linear-gradient(rgba(199,154,75,.12) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg,rgba(199,154,75,.12) 1px,transparent 1px) 0 0/34px 34px,
+    var(--white);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+}
+.map-pin{
+  display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+}
+.map-pin .pin-ring{
+  width:64px;height:64px;border-radius:50%;background:var(--brown);color:var(--gold-light);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(199,154,75,.15);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(199,154,75,.15);}50%{box-shadow:0 0 0 16px rgba(199,154,75,.05);}}
+.map-pin b{font-family:'Playfair Display',serif;color:var(--brown);font-size:17px;}
+.map-pin span{color:var(--text-soft);font-size:13.5px;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+
+/* ================= CTA STRIP ================= */
+.cta-strip{
+  background:linear-gradient(120deg,var(--gold-deep),var(--gold));color:var(--brown);
+  text-align:center;padding:64px 0;
+}
+.cta-strip h3{font-size:clamp(24px,3vw,34px);margin-bottom:22px;}
+.cta-strip .btn-outline{border-color:var(--brown);}
+
+/* ================= FOOTER ================= */
+footer{background:var(--brown);color:rgba(251,243,230,.75);padding-top:80px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:60px;border-bottom:1px solid rgba(251,243,230,.12);}
+.foot-brand p{font-size:13.5px;margin:18px 0 22px;max-width:280px;}
+.foot-brand .logo-text b{color:var(--cream);}
+.social-row{display:flex;gap:12px;}
+.social-row a{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(251,243,230,.25);
+  display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease);
+}
+.social-row a:hover{background:var(--gold);border-color:var(--gold);color:var(--brown);}
+.foot-col h5{color:var(--cream);font-family:'Playfair Display',serif;font-size:16px;margin-bottom:20px;}
+.foot-col ul li{margin-bottom:12px;font-size:13.5px;}
+.foot-col ul li a:hover{color:var(--gold-light);}
+.foot-hours div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px;}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+
+/* ================= FLOATING BUTTONS ================= */
+.floating{position:fixed;right:26px;bottom:26px;z-index:900;display:flex;flex-direction:column;gap:14px;align-items:center;}
+.fab{
+  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 30px -8px rgba(46,27,16,.4);transition:transform .4s var(--ease);cursor:pointer;
+}
+.fab:hover{transform:scale(1.08);}
+.fab-wa{background:#25D366;color:#fff;}
+.fab-call{background:var(--brown);color:var(--gold-light);border:2px solid var(--gold);}
+.fab-top{
+  width:44px;height:44px;background:var(--white);color:var(--brown);border:1px solid rgba(199,154,75,.4);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+}
+.fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.pulse-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.2s ease-out infinite;}
+@keyframes ring{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.7);opacity:0;}}
+
+@media(max-width:600px){
+  .floating{right:16px;bottom:16px;}
+  .fab{width:50px;height:50px;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark"><span>SB</span></div>
+  <div class="loader-text">Standard Bakery</div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header id="header">
+  <div class="container">
+    <a href="#home" class="navlogo logo">
+      <div class="logo-badge">SB</div>
+      <div class="logo-text">
+        <b>Standard Bakery</b>
+        <small>Est. Delhi</small>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:9911222201" class="btn btn-gold">Order Now</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#products">Products</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#services">Services</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:9911222201" class="btn btn-gold">Order Now</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-copy">
+      <div class="hero-eyebrow reveal in">100% Eggless · Fresh Every Day · Made With Love</div>
+      <h1 class="reveal in">Fresh Happiness,<br><em>Baked</em> Every Day.</h1>
+      <p class="lead reveal in">From customised birthday cakes to fresh breads, pastries, cookies and pizzas — Standard Bakery is your one-stop destination for delicious moments in West Patel Nagar, Delhi.</p>
+      <div class="hero-actions reveal in">
+        <a href="tel:9911222201" class="btn btn-gold">Order Now</a>
+        <a href="tel:9911222201" class="btn btn-ghost-light">Call Now — 9911222201</a>
+      </div>
+      <div class="hero-tags reveal in">
+        <div><b>15+</b><span>Years Trusted</span></div>
+        <div><b>50k+</b><span>Cakes Delivered</span></div>
+        <div><b>100%</b><span>Eggless Bakes</span></div>
+        <div><b>4.8★</b><span>Customer Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-stamp" width="118" height="118" viewBox="0 0 118 118">
+        <g class="stamp" style="border:none;">
+          <circle cx="59" cy="59" r="55" fill="rgba(46,27,16,.55)" stroke="#E7C888" stroke-width="1"/>
+          <circle cx="59" cy="59" r="45" fill="none" stroke="#E7C888" stroke-width="1" stroke-dasharray="2 4"/>
+          <g class="stamp-spin" style="transform-origin:59px 59px;">
+            <path id="circlePath" d="M 59,59 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+            <text font-size="9.4" letter-spacing="2.4" fill="#E7C888" font-family="Playfair Display, serif">
+              <textPath href="#circlePath">• FRESH TODAY • 100% EGGLESS • DELHI</textPath>
+            </text>
+          </g>
+          <text x="59" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="15" fill="#E7C888">SB</text>
+        </g>
+      </svg>
+      <div class="hero-card c1"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Custom birthday cake by Standard Bakery" loading="lazy"></div>
+      <div class="hero-card c2"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80" alt="Fresh chocolate cake slice" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about pad" id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80" alt="Standard Bakery interior, West Patel Nagar" loading="lazy">
+      <div class="float-badge">
+        <div><b>15+</b><span>Years serving Delhi with 100% eggless happiness</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal">Our Story</div>
+      <h2 class="reveal" style="font-size:clamp(30px,3.6vw,44px);color:var(--brown);line-height:1.2;">A trusted neighbourhood bakery, run with heart by Rishi Bajaj.</h2>
+      <p class="reveal" style="margin-top:20px;color:var(--text-soft);font-size:15.5px;max-width:520px;">Standard Bakery has been serving the West Patel Nagar community with fresh, 100% eggless bakery products and custom cakes for every celebration. Every cake, pastry and loaf is baked fresh daily using quality ingredients — hygienic, affordable, and delivered with love right to your door.</p>
+      <ul class="about-list reveal">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>100% Eggless</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Fresh Ingredients</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Affordable Prices</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Custom Cakes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Fast Delivery</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Hygienic Kitchen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span></span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg><span></span></div>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why pad" id="why">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center;">Why Standard Bakery</div>
+      <h2>Baked fresh, delivered with care</h2>
+      <p>Everything we make is guided by one promise — quality you can taste, and service you can trust.</p>
+    </div>
+    <div class="why-grid stagger">
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/></svg></div><h4>100% Eggless</h4><p>All our cakes and bakes are completely eggless, without compromising on taste.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h4>Fresh Daily</h4><p>Baked fresh every single morning — never a day old.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20l-1-1c-4-4-7-6.5-7-10a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 3.5-3 6-7 10z"/></svg></div><h4>Customised Cakes</h4><p>Every cake designed around your celebration, your way.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M3 8h18"/></svg></div><h4>Photo Cakes</h4><p>Turn your favourite memory into an edible masterpiece.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V10l6-6 6 6v10"/></svg></div><h4>Birthday Decoration</h4><p>Same-day balloon & theme decoration booking available.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h13l4 4v-9l-4 4H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h4>Free Home Delivery</h4><p>Doorstep delivery across West Patel Nagar & nearby areas.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 5 5 .5-4 3.5 1 5-4-3-4 3 1-5-4-3.5L10 8z"/></svg></div><h4>Hygienic Kitchen</h4><p>Spotless, quality-controlled kitchen you can trust.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M17 3.5a4 4 0 010 7"/></svg></div><h4>Friendly Staff</h4><p>Warm, helpful service on every visit and every order.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products pad" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Menu</div>
+      <h2>Freshly baked, made for every craving</h2>
+      <p>From celebration cakes to everyday breads — explore our full range, baked fresh daily.</p>
+    </div>
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="cakes">Cakes</button>
+      <button class="filter-btn" data-filter="bakery">Bakery</button>
+      <button class="filter-btn" data-filter="food">Food & More</button>
+    </div>
+    <div class="prod-grid stagger" id="prodGrid">
+      <div class="prod-card reveal" data-cat="cakes"><div class="prod-media"><span class="prod-tag">Popular</span><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Custom cake"></div><div class="prod-body"><h4>Custom Cakes</h4><p>Designed exactly to your theme, flavour & size.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="cakes"><div class="prod-media"><img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Birthday cake"></div><div class="prod-body"><h4>Birthday Cakes</h4><p>Fun, festive designs to make the day unforgettable.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="cakes"><div class="prod-media"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Fancy cake"></div><div class="prod-body"><h4>Fancy Cakes</h4><p>Elegant tiered & designer cakes for special moments.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Pastries"></div><div class="prod-body"><h4>Pastries</h4><p>Soft, fluffy pastries in rich, indulgent flavours.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Brownies"></div><div class="prod-body"><h4>Brownies</h4><p>Fudgy, chocolatey brownies baked to gooey perfection.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Cookies"></div><div class="prod-body"><h4>Cookies</h4><p>Crisp on the outside, soft inside — a daily favourite.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Muffins"></div><div class="prod-body"><h4>Muffins</h4><p>Light, moist muffins in classic and seasonal flavours.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Breads"></div><div class="prod-body"><h4>Breads</h4><p>Soft, wholesome loaves baked fresh every morning.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583a?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Biscuits"></div><div class="prod-body"><h4>Biscuits</h4><p>Buttery, homestyle biscuits perfect with your evening chai.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Chocolate"></div><div class="prod-body"><h4>Chocolate</h4><p>Handcrafted chocolates & bark, rich and smooth.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="bakery"><div class="prod-media"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Puddings"></div><div class="prod-body"><h4>Puddings</h4><p>Silky, chilled puddings for a light indulgent finish.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="food"><div class="prod-media"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Pizza"></div><div class="prod-body"><h4>Pizza</h4><p>Wood-fired style pizzas loaded with fresh toppings.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="food"><div class="prod-media"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Burger"></div><div class="prod-body"><h4>Burger</h4><p>Juicy, freshly-made burgers with signature sauces.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="food"><div class="prod-media"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Mocktails"></div><div class="prod-body"><h4>Mocktails</h4><p>Refreshing, fruity mocktails to pair with your order.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+      <div class="prod-card reveal" data-cat="food"><div class="prod-media"><span class="prod-tag">Great Value</span><img src="https://images.unsplash.com/photo-1541599468348-e96984315921?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Combos"></div><div class="prod-body"><h4>Combos</h4><p>Curated combo packs for parties, gifting & sharing.</p><div class="prod-foot"><a href="tel:9911222201" class="prod-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIAL SERVICES ============ -->
+<section class="services pad" id="services">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center;">Special Services</div>
+      <h2 style="color:var(--cream);">Made for every celebration</h2>
+      <p>Whatever the occasion, we make ordering effortless.</p>
+    </div>
+    <div class="serv-grid stagger">
+      <div class="serv-card reveal"><div class="serv-num">01</div><h4>Photo Cake Available</h4><p>Print your favourite memory beautifully on a fresh cake.</p></div>
+      <div class="serv-card reveal"><div class="serv-num">02</div><h4>Same Day Decoration Booking</h4><p>Balloon & theme decoration booked and set up the same day.</p></div>
+      <div class="serv-card reveal"><div class="serv-num">03</div><h4>Bulk Orders</h4><p>Large quantity orders handled with consistent quality.</p></div>
+      <div class="serv-card reveal"><div class="serv-num">04</div><h4>Party Orders</h4><p>Complete dessert & snack spreads for your parties.</p></div>
+      <div class="serv-card reveal"><div class="serv-num">05</div><h4>Corporate Orders</h4><p>Reliable bulk catering for office events & meetings.</p></div>
+      <div class="serv-card reveal"><div class="serv-num">06</div><h4>Home Delivery</h4><p>Free doorstep delivery, on time, every time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery pad" id="gallery">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center;">Gallery</div>
+      <h2>A glimpse into our kitchen</h2>
+      <p>Freshly baked moments from Standard Bakery.</p>
+    </div>
+    <div class="masonry" id="masonry">
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Birthday cakes"><div class="g-caption"><span>Birthday Cakes</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1519654793190-2301a1b8a9f6?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1519654793190-2301a1b8a9f6?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Wedding cakes"><div class="g-caption"><span>Wedding Cakes</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Pastries"><div class="g-caption"><span>Pastries</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Cookies"><div class="g-caption"><span>Cookies</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Bakery interior"><div class="g-caption"><span>Bakery Interior</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Fresh bread"><div class="g-caption"><span>Fresh Bread</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Pizza"><div class="g-caption"><span>Pizza</span></div></div>
+      <div class="g-item reveal" data-full="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=1200&q=85"><img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Brownies"><div class="g-caption"><span>Brownies</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img src="" id="lightboxImg" alt="Gallery preview">
+</div>
+
+<!-- ============ COUNTERS ============ -->
+<section class="counters">
+  <div class="container counter-grid">
+    <div class="counter-item"><b class="count" data-target="15">0</b><span>Years of Trust</span></div>
+    <div class="counter-item"><b class="count" data-target="50000">0</b><span>Cakes Delivered</span></div>
+    <div class="counter-item"><b class="count" data-target="20">0</b><span>Menu Categories</span></div>
+    <div class="counter-item"><b class="count" data-target="4.8" data-decimal="1">0</b><span>Average Rating</span></div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews pad" id="reviews">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center;">Customer Love</div>
+      <h2>What our customers say</h2>
+    </div>
+    <div class="review-wrap">
+      <div class="review-mark">"</div>
+      <div class="review-slide active">
+        <div class="stars">★★★★★</div>
+        <p>Ordered a photo cake for my daughter's birthday and it turned out even better than expected. 100% eggless and tasted amazing. Delivered right on time!</p>
+        <div class="review-person">Neha Sharma<span>West Patel Nagar</span></div>
+      </div>
+      <div class="review-slide">
+        <div class="stars">★★★★★</div>
+        <p>Standard Bakery has been our go-to for years. The custom cakes and same-day decoration booking saved my son's birthday party last minute.</p>
+        <div class="review-person">Amit Verma<span>Rajouri Garden</span></div>
+      </div>
+      <div class="review-slide">
+        <div class="stars">★★★★★</div>
+        <p>The pastries and brownies are always fresh, and the home delivery is genuinely fast. Highly recommend for anyone nearby!</p>
+        <div class="review-person">Priya Malhotra<span>Patel Nagar</span></div>
+      </div>
+      <div class="review-slide">
+        <div class="stars">★★★★★</div>
+        <p>We ordered a bulk combo pack for our office event — everyone loved it. Great quality, great prices, and very professional service.</p>
+        <div class="review-person">Karan Mehta<span>Karol Bagh</span></div>
+      </div>
+      <div class="review-dots">
+        <button class="active" data-i="0"></button>
+        <button data-i="1"></button>
+        <button data-i="2"></button>
+        <button data-i="3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq pad" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="justify-content:center;">FAQs</div>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item open">
+        <div class="faq-q"><h4>Are all your products really 100% eggless?</h4><div class="plus"></div></div>
+        <div class="faq-a"><p>Yes — every product at Standard Bakery, including all cakes, pastries and bakes, is 100% eggless without any compromise on taste or texture.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Can I book same-day birthday decoration?</h4><div class="plus"></div></div>
+        <div class="faq-a"><p>Absolutely. Call us at 9911222201 and we'll arrange same-day balloon and theme decoration, subject to availability.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Do you deliver to my area for free?</h4><div class="plus"></div></div>
+        <div class="faq-a"><p>We offer free home delivery across West Patel Nagar and nearby areas of Delhi. Call us to confirm delivery to your location.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Can I get a cake printed with my own photo?</h4><div class="plus"></div></div>
+        <div class="faq-a"><p>Yes, photo cakes are available — just share your photo with us when ordering and we'll print it beautifully on a fresh cake.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Do you take bulk or corporate orders?</h4><div class="plus"></div></div>
+        <div class="faq-a"><p>Yes, we regularly cater bulk, party and corporate orders. Call ahead so we can plan quantities and timing with you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact pad" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Visit us or order in a call</h2>
+      <p>We're open every day and ready to bake your next celebration.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Standard Bakery</h3>
+        <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Address</b><span>B-67, West Patel Nagar, New Delhi -110008</span></div></div>
+        <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c1 .3 2 .5 3 .6a2 2 0 011.7 2.1z"/></svg><div><b>Mobile</b><span>9911222201</span></div></div>
+        <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg><div><b>Landline</b><span>011-47037479</span></div></div>
+        <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email</b><span>rishibajaj82@gmail.com</span></div></div>
+        <div class="contact-actions">
+          <a href="tel:9911222201" class="btn btn-gold">Call Now</a>
+          <a href="https://wa.me/919911222201" target="_blank" rel="noopener" class="btn btn-ghost-light">WhatsApp</a>
+          <a href="https://maps.google.com/?q=B-67+West+Patel+Nagar+New+Delhi+110008" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:rgba(251,243,230,.5);color:var(--cream);">Get Directions</a>
+        </div>
+      </div>
+      <div class="map-box reveal">
+        <div class="map-pin">
+          <div class="pin-ring"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <b>B-67, West Patel Nagar</b>
+          <span>New Delhi — 110008</span>
+          <a href="https://maps.google.com/?q=B-67+West+Patel+Nagar+New+Delhi+110008" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:10px;">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOURS + CTA STRIP ============ -->
+<section class="cta-strip">
+  <div class="container">
+    <h3>Open Daily · 8:00 AM – 10:00 PM · Free Delivery on Every Order</h3>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="tel:9911222201" class="btn" style="background:var(--brown);color:var(--cream);">Order Now</a>
+      <a href="https://wa.me/919911222201" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo-text"><b>Standard Bakery</b><small style="color:var(--gold-light);">Est. Delhi</small></div>
+        <p>100% eggless, fresh-baked cakes, breads and treats — made with love in West Patel Nagar, New Delhi.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://wa.me/919911222201" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Photo Cakes</li>
+          <li>Birthday Decoration</li>
+          <li>Bulk & Party Orders</li>
+          <li>Corporate Orders</li>
+          <li>Home Delivery</li>
+        </ul>
+      </div>
+      <div class="foot-col foot-hours">
+        <h5>Working Hours</h5>
+        <div><span>Mon – Sun</span><span>8:00 AM – 10:00 PM</span></div>
+        <p style="margin-top:16px;font-size:13px;">B-67, West Patel Nagar,<br>New Delhi -110008</p>
+        <p style="margin-top:10px;font-size:13px;">9911222201 · 011-47037479</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Standard Bakery. All rights reserved.</span>
+      <span>Owned by Rishi Bajaj</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<div class="floating">
+  <div class="fab fab-top" id="toTop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+  <a href="tel:9911222201" class="fab fab-call" aria-label="Call Now"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c1 .3 2 .5 3 .6a2 2 0 011.7 2.1z"/></svg></a>
+  <a href="https://wa.me/919911222201" target="_blank" rel="noopener" class="fab fab-wa" aria-label="WhatsApp Us"><div class="pulse-ring"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.7 1.44 5.31L2 22l4.9-1.53a9.86 9.86 0 004.15.92h.01c5.46 0 9.9-4.45 9.9-9.91C21 6.45 16.5 2 12.04 2zm5.8 14.15c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.86-1.23-4.72-4.1-4.86-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.42.11.58-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.44.19.5.3.06.11.06.63-.18 1.32z"/></svg></a>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),450);
+});
+
+// header scroll state
+const header=document.getElementById('header');
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  header.classList.toggle('scrolled', y>40);
+  toTop.classList.toggle('show', y>600);
+  const heroBg=document.getElementById('heroBg');
+  if(heroBg && y < window.innerHeight){
+    heroBg.style.transform=`scale(1.12) translateY(${y*0.18}px)`;
+  }
+},{passive:true});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// mobile menu
+const burger=document.getElementById('burger');
+const panel=document.getElementById('mobilePanel');
+burger.addEventListener('click',()=>{
+  panel.classList.toggle('open');
+  burger.classList.toggle('open');
+});
+panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>panel.classList.remove('open')));
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+document.querySelectorAll('.reveal, .reveal-scale').forEach(el=>io.observe(el));
+
+// product filter
+const filterBtns=document.querySelectorAll('.filter-btn');
+const prodCards=document.querySelectorAll('#prodGrid .prod-card');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    prodCards.forEach(c=>{
+      const show = f==='all' || c.dataset.cat===f;
+      c.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+// counters
+const counters=document.querySelectorAll('.count');
+const countIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseFloat(el.dataset.target);
+      const decimal=parseInt(el.dataset.decimal||0);
+      let cur=0;
+      const step=target/60;
+      const tick=()=>{
+        cur+=step;
+        if(cur>=target){ el.textContent=decimal? target.toFixed(decimal): (target>=1000? Math.round(target).toLocaleString():Math.round(target)); return; }
+        el.textContent = decimal? cur.toFixed(decimal) : (target>=1000? Math.round(cur).toLocaleString():Math.round(cur));
+        requestAnimationFrame(tick);
+      };
+      tick();
+      countIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>countIO.observe(c));
+
+// gallery lightbox
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.g-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    lightboxImg.src=item.dataset.full;
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click',()=>lightbox.classList.remove('open'));
+lightbox.addEventListener('click',(e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+
+// reviews slider
+const slides=document.querySelectorAll('.review-slide');
+const dots=document.querySelectorAll('.review-dots button');
+let ri=0;
+function showReview(i){
+  slides.forEach(s=>s.classList.remove('active'));
+  dots.forEach(d=>d.classList.remove('active'));
+  slides[i].classList.add('active');
+  dots[i].classList.add('active');
+  ri=i;
+}
+dots.forEach(d=>d.addEventListener('click',()=>showReview(parseInt(d.dataset.i))));
+setInterval(()=>showReview((ri+1)%slides.length),5500);
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
